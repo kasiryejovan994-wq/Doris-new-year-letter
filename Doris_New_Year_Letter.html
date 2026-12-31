@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Year Letter for Doris</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:radial-gradient(circle at top,#6d4266,#211a30 70%);font-family:Georgia,serif;color:#fff;display:flex;justify-content:center;align-items:center}
+.wrap{width:min(100%,520px);text-align:center}.eyebrow{letter-spacing:2px;text-transform:uppercase;font:12px Arial,sans-serif;color:#f5dbe8}.title{font-size:clamp(26px,6vw,36px);margin:12px 0 8px}.sub{font:14px Arial,sans-serif;color:#ead8e5;margin-bottom:26px}
+.envelope-button{display:block;width:min(100%,340px);height:210px;margin:0 auto 16px;border:0;background:transparent;cursor:pointer;perspective:800px}
+.envelope{height:100%;position:relative;border-radius:10px;background:#f6dce4;box-shadow:0 18px 45px #0007;overflow:hidden;transition:transform .7s,opacity .5s}
+.back{position:absolute;inset:0;background:linear-gradient(135deg,#f9e9ed,#e8b9ca)}
+.flap{position:absolute;inset:0 0 auto;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-top:120px solid #efc3d1;transform-origin:top;transition:transform .7s;z-index:3}
+.left,.right{position:absolute;bottom:0;width:0;height:0;border-top:105px solid transparent;border-bottom:105px solid transparent;z-index:2}
+.left{left:0;border-left:175px solid #e6b2c2}.right{right:0;border-right:175px solid #d99bad}
+.bottom{position:absolute;bottom:0;left:0;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:125px solid #d28fa5;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:55%;transform:translate(-50%,-50%);font-size:36px}
+.name{position:absolute;z-index:6;bottom:12px;left:0;right:0;color:#542b40;font-size:17px;font-weight:bold}
+.opened .envelope{opacity:.25;transform:scale(.85) translateY(-12px)}.open .flap{transform:rotateX(180deg)}
+.paper{display:none;text-align:left;background:#fffaf0;color:#493345;border-radius:12px;padding:25px 23px;box-shadow:0 16px 38px #0005;line-height:1.75;font-size:16px;animation:rise .65s ease}
+.paper.show{display:block}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.paper h2{text-align:center;font-size:24px;margin:0 0 18px}.paper p{margin:0 0 14px}.sign{text-align:right;margin-top:22px;font-weight:bold;font-size:19px}
+.controls{display:none;gap:9px;justify-content:center;flex-wrap:wrap;margin:16px 0}.controls.show{display:flex}
+button.control{border:0;border-radius:30px;padding:12px 17px;background:#f5dce7;color:#48283d;font-weight:bold;cursor:pointer}
+.hint{font:13px Arial,sans-serif;color:#f0dce9;margin:14px}.foot{font:12px Arial,sans-serif;color:#d7c4d4;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="eyebrow">A little New Year surprise</div>
+<h1 class="title">A Letter for Doris 💌</h1>
+<div class="sub">With appreciation and friendship · From Jovan</div>
+<button class="envelope-button" id="open" aria-label="Open the letter for Doris">
+ <div class="envelope" id="envelope">
+  <div class="back"></div><div class="flap"></div><div class="left"></div><div class="right"></div><div class="bottom"></div>
+  <div class="seal">❤️</div><div class="name">For Doris</div>
+ </div>
+</button>
+<div class="hint" id="hint">Tap the envelope to open your letter</div>
+<article class="paper" id="paper">
+<h2>Dear Doris, 🌹</h2>
+<p>Happy New Year, my dear bestie! ❤️🎉</p>
+<p>As we welcome this new year, I want to take a moment to wish you happiness, peace, success and countless beautiful moments.</p>
+<p>First, I want to wish you the very best in your examinations. When the results come out, I pray that you excel beyond your expectations and that all your hard work finally pays off. May you have every reason to be proud of yourself.</p>
+<p>I also want to take this opportunity to thank you for being there for me. Your support, kindness and willingness to stand by me have meant more than you might realise. I haven't forgotten the moments when you were there for me, and I genuinely appreciate you.</p>
+<p>And I want you to know something: <strong>just as you were there for me, I'll also be there for you.</strong> Whenever you need encouragement, someone to listen, or someone to remind you of your strength, you can count on my friendship.</p>
+<p>I hope this year brings you closer to your dreams. Never stop believing in yourself, never let challenges discourage you, and never forget how much potential you have.</p>
+<p>May you laugh more, worry less, learn more, achieve more and create memories worth keeping.</p>
+<p>Thank you for being my bestie, Doris. I'm grateful to have you in my life, and I hope our friendship continues growing stronger.</p>
+<p><strong>Happy New Year once again, Doris! May this be a year of excellence, happiness and beautiful achievements.</strong></p>
+<div class="sign">Your bestie,<br>Jovan ❤️🤝</div>
+</article>
+<div class="controls" id="controls">
+<button class="control" id="play">▶ Read aloud</button>
+<button class="control" id="pause">Ⅱ Pause / Resume</button>
+<button class="control" id="stop">■ Stop</button>
+</div>
+<div class="foot">A message made with care by Jovan.</div>
+</main>
+<script>
+const openBtn=document.getElementById('open'),env=document.getElementById('envelope'),paper=document.getElementById('paper'),controls=document.getElementById('controls'),hint=document.getElementById('hint');
+let opened=false;
+function readLetter(){
+ if(!('speechSynthesis' in window)){hint.textContent='Your browser does not support spoken reading. You can still read the letter above.';return;}
+ speechSynthesis.cancel();
+ const text=paper.innerText;
+ const msg=new SpeechSynthesisUtterance(text);msg.lang='en-GB';msg.rate=.9;msg.pitch=1;
+ speechSynthesis.speak(msg);hint.textContent='Reading your letter aloud…';
+ msg.onend=()=>hint.textContent='You have reached the end of the letter. ❤️';
+}
+openBtn.addEventListener('click',()=>{
+ if(opened)return;opened=true;env.parentElement.classList.add('opened');env.classList.add('open');
+ paper.classList.add('show');controls.classList.add('show');openBtn.style.display='none';
+ hint.textContent='Your letter is open. Enjoy reading!';readLetter();
+});
+document.getElementById('play').addEventListener('click',readLetter);
+document.getElementById('pause').addEventListener('click',()=>{if(!('speechSynthesis'in window))return;if(speechSynthesis.paused)speechSynthesis.resume();else if(speechSynthesis.speaking)speechSynthesis.pause();});
+document.getElementById('stop').addEventListener('click',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();hint.textContent='Reading stopped. Tap Read aloud to listen again.';});
+window.addEventListener('pagehide',()=>{if('speechSynthesis'in window)speechSynthesis.cancel();});
+</script>
+</body>
+</html>
